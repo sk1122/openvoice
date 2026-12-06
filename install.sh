@@ -22,6 +22,8 @@ say() { printf '\033[1m==> %s\033[0m\n' "$*"; }
 die() { printf '\033[31merror:\033[0m %s\n' "$*" >&2; exit 1; }
 
 quit_running() {
+  # Only touch an instance that is running from the folder we are about to replace.
+  pgrep -f "$APP/Contents/MacOS/$APP_NAME" >/dev/null 2>&1 || return 0
   osascript -e "tell application id \"$BUNDLE_ID\" to quit" >/dev/null 2>&1 || true
   sleep 1
   pkill -f "$APP/Contents/MacOS/$APP_NAME" >/dev/null 2>&1 || true
